@@ -1,0 +1,7 @@
+# backups the macro makes when it re-imports a changed part
+sldprt/anterior/
+# SolidWorks lock and backup files
+~$*
+*.bak
+# compiled macro: rebuilt from ArmarCookieBot.bas
+*.swp

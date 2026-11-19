@@ -1,0 +1,944 @@
+{
+ "assembly": "CookieBot",
+ "units": "mm",
+ "files": {
+  "column_lower": {
+   "step": "step/column_lower.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "bea3ee4253c1"
+  },
+  "column_upper": {
+   "step": "step/column_upper.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "be2796b12bba"
+  },
+  "column_cargo": {
+   "step": "step/column_cargo.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "fa9fbe956e21"
+  },
+  "REF_standoff_M2_5": {
+   "step": "step/REF_standoff_M2_5.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "4314e459f4cd"
+  },
+  "base_plate": {
+   "step": "step/base_plate.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "36b39537787d"
+  },
+  "front_beam": {
+   "step": "step/front_beam.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "7d9938ddfe09"
+  },
+  "knuckle_L": {
+   "step": "step/knuckle_L.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "72cb8dc6fda0"
+  },
+  "knuckle_R": {
+   "step": "step/knuckle_R.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "bda49fd4df39"
+  },
+  "tie_rod": {
+   "step": "step/tie_rod.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "1f6c5e869f26"
+  },
+  "servo_mount": {
+   "step": "step/servo_mount.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "fd891741ff34"
+  },
+  "deck_mid": {
+   "step": "step/deck_mid.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "2982a4744e9e"
+  },
+  "deck_top": {
+   "step": "step/deck_top.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "30aeef06af2c"
+  },
+  "lidar_mount": {
+   "step": "step/lidar_mount.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "db911893f07b"
+  },
+  "drag_link": {
+   "step": "step/drag_link.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "95f903c2367e"
+  },
+  "cargo_tub": {
+   "step": "step/cargo_tub.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "a2771ae76d8d"
+  },
+  "cargo_floor": {
+   "step": "step/cargo_floor.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "a1901c4a7916"
+  },
+  "cargo_lid": {
+   "step": "step/cargo_lid.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "f1dbbd50b892"
+  },
+  "cargo_roof": {
+   "step": "step/cargo_roof.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "7a21f5f27387"
+  },
+  "motor_pinion_17T": {
+   "step": "step/motor_pinion_17T.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "b00154429da5"
+  },
+  "compound_gear_40T_19T": {
+   "step": "step/compound_gear_40T_19T.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "e32862cbc766"
+  },
+  "axle_gear_31T": {
+   "step": "step/axle_gear_31T.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "f8acdcd5177f"
+  },
+  "housing_body": {
+   "step": "step/housing_body.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "434091f567e8"
+  },
+  "housing_cover": {
+   "step": "step/housing_cover.step",
+   "color": [
+    0.9,
+    0.5,
+    0.15
+   ],
+   "hash": "59780f264600"
+  },
+  "REF_axle_8mm": {
+   "step": "step/REF_axle_8mm.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "88aa1e186143"
+  },
+  "REF_608_body": {
+   "step": "step/REF_608_body.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "d278b6a69afc"
+  },
+  "REF_608_cover": {
+   "step": "step/REF_608_cover.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "f8735573cbfc"
+  },
+  "REF_625_a": {
+   "step": "step/REF_625_a.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "b915e53cc6c4"
+  },
+  "REF_625_b": {
+   "step": "step/REF_625_b.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "a26266bdf273"
+  },
+  "REF_M5x45_pin": {
+   "step": "step/REF_M5x45_pin.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "b74695de1369"
+  },
+  "REF_NEMA17": {
+   "step": "step/REF_NEMA17.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "45a0da1a5bf5"
+  },
+  "REF_wheel_RL": {
+   "step": "step/REF_wheel_RL.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "425556a76722"
+  },
+  "REF_wheel_RR": {
+   "step": "step/REF_wheel_RR.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "535561dbb6d3"
+  },
+  "REF_wheel_FL": {
+   "step": "step/REF_wheel_FL.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "c61d5f1559bd"
+  },
+  "REF_wheel_FR": {
+   "step": "step/REF_wheel_FR.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "5152f144bd75"
+  },
+  "REF_servo_MG996R": {
+   "step": "step/REF_servo_MG996R.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "1c990093f7bc"
+  },
+  "REF_TB6600": {
+   "step": "step/REF_TB6600.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "a7544cc1a6e0"
+  },
+  "REF_kingpin_M4_L": {
+   "step": "step/REF_kingpin_M4_L.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "de0062b2e410"
+  },
+  "REF_kingpin_M4_R": {
+   "step": "step/REF_kingpin_M4_R.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "5d0cf6a820b4"
+  },
+  "REF_load_cell_5kg": {
+   "step": "step/REF_load_cell_5kg.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "c8a3e2e37365"
+  },
+  "REF_HX711": {
+   "step": "step/REF_HX711.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "e53bc4617ba7"
+  },
+  "REF_magnet_tub_1": {
+   "step": "step/REF_magnet_tub_1.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "de106ca3303c"
+  },
+  "REF_magnet_lid_1": {
+   "step": "step/REF_magnet_lid_1.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "f65b150985c1"
+  },
+  "REF_magnet_tub_2": {
+   "step": "step/REF_magnet_tub_2.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "6e51288b9bb9"
+  },
+  "REF_magnet_lid_2": {
+   "step": "step/REF_magnet_lid_2.step",
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "hash": "9201ed167562"
+  },
+  "REF_jetson_nano": {
+   "step": "step/REF_jetson_nano.step",
+   "color": [
+    0.1,
+    0.35,
+    0.15
+   ],
+   "hash": "32f22718384e"
+  },
+  "REF_LD20": {
+   "step": "step/REF_LD20.step",
+   "color": [
+    0.15,
+    0.15,
+    0.16
+   ],
+   "hash": "f7f0c70925e3"
+  }
+ },
+ "components": [
+  {
+   "file": "column_lower",
+   "asm": "CookieBot",
+   "translate_mm": [
+    -38.0,
+    62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_lower",
+   "asm": "CookieBot",
+   "translate_mm": [
+    -38.0,
+    -62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_lower",
+   "asm": "CookieBot",
+   "translate_mm": [
+    116.0,
+    62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_lower",
+   "asm": "CookieBot",
+   "translate_mm": [
+    116.0,
+    -62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_upper",
+   "asm": "CookieBot",
+   "translate_mm": [
+    -38.0,
+    62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_upper",
+   "asm": "CookieBot",
+   "translate_mm": [
+    -38.0,
+    -62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_upper",
+   "asm": "CookieBot",
+   "translate_mm": [
+    116.0,
+    62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_upper",
+   "asm": "CookieBot",
+   "translate_mm": [
+    116.0,
+    -62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_cargo",
+   "asm": "CookieBot",
+   "translate_mm": [
+    -38.0,
+    62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_cargo",
+   "asm": "CookieBot",
+   "translate_mm": [
+    -38.0,
+    -62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_cargo",
+   "asm": "CookieBot",
+   "translate_mm": [
+    116.0,
+    62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "column_cargo",
+   "asm": "CookieBot",
+   "translate_mm": [
+    116.0,
+    -62.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_standoff_M2_5",
+   "asm": "Electronica",
+   "translate_mm": [
+    -33.0,
+    -29.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_standoff_M2_5",
+   "asm": "Electronica",
+   "translate_mm": [
+    -33.0,
+    29.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_standoff_M2_5",
+   "asm": "Electronica",
+   "translate_mm": [
+    53.0,
+    -29.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_standoff_M2_5",
+   "asm": "Electronica",
+   "translate_mm": [
+    53.0,
+    29.0,
+    0.0
+   ]
+  },
+  {
+   "file": "base_plate",
+   "asm": "CookieBot",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "front_beam",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "knuckle_L",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "knuckle_R",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "tie_rod",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "servo_mount",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "deck_mid",
+   "asm": "CookieBot",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "deck_top",
+   "asm": "CookieBot",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "lidar_mount",
+   "asm": "Electronica",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "drag_link",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "cargo_tub",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "cargo_floor",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "cargo_lid",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "cargo_roof",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "motor_pinion_17T",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "compound_gear_40T_19T",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "axle_gear_31T",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "housing_body",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "housing_cover",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_axle_8mm",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_608_body",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_608_cover",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_625_a",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_625_b",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_M5x45_pin",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_NEMA17",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_wheel_RL",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_wheel_RR",
+   "asm": "TrenTrasero",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_wheel_FL",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_wheel_FR",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_servo_MG996R",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_TB6600",
+   "asm": "Electronica",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_kingpin_M4_L",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_kingpin_M4_R",
+   "asm": "Direccion",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_load_cell_5kg",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_HX711",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_magnet_tub_1",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_magnet_lid_1",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_magnet_tub_2",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_magnet_lid_2",
+   "asm": "Carga",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_jetson_nano",
+   "asm": "Electronica",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_LD20",
+   "asm": "Electronica",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}
