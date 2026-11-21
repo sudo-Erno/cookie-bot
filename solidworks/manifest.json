@@ -9,7 +9,7 @@
     0.5,
     0.15
    ],
-   "hash": "bea3ee4253c1"
+   "hash": "cb91307b080f"
   },
   "column_upper": {
    "step": "step/column_upper.step",
@@ -18,7 +18,7 @@
     0.5,
     0.15
    ],
-   "hash": "be2796b12bba"
+   "hash": "e670bd507e03"
   },
   "column_cargo": {
    "step": "step/column_cargo.step",
@@ -27,7 +27,7 @@
     0.5,
     0.15
    ],
-   "hash": "fa9fbe956e21"
+   "hash": "b97e21123705"
   },
   "REF_standoff_M2_5": {
    "step": "step/REF_standoff_M2_5.step",
@@ -36,61 +36,61 @@
     0.6,
     0.65
    ],
-   "hash": "4314e459f4cd"
+   "hash": "c26eb6b6cd58"
   },
   "base_plate": {
    "step": "step/base_plate.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.15,
+    0.16,
+    0.17
    ],
-   "hash": "36b39537787d"
+   "hash": "a9d5581d707d"
   },
   "front_beam": {
    "step": "step/front_beam.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.15,
+    0.16,
+    0.17
    ],
-   "hash": "7d9938ddfe09"
+   "hash": "65fd1a6928cb"
   },
   "knuckle_L": {
    "step": "step/knuckle_L.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.15,
+    0.16,
+    0.17
    ],
-   "hash": "72cb8dc6fda0"
+   "hash": "46a953f9e4b9"
   },
   "knuckle_R": {
    "step": "step/knuckle_R.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.15,
+    0.16,
+    0.17
    ],
-   "hash": "bda49fd4df39"
+   "hash": "6fa08af60969"
   },
   "tie_rod": {
    "step": "step/tie_rod.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.15,
+    0.16,
+    0.17
    ],
-   "hash": "1f6c5e869f26"
+   "hash": "bb5f54b64658"
   },
   "servo_mount": {
    "step": "step/servo_mount.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.15,
+    0.16,
+    0.17
    ],
-   "hash": "fd891741ff34"
+   "hash": "9e0cc26e13ef"
   },
   "deck_mid": {
    "step": "step/deck_mid.step",
@@ -99,7 +99,7 @@
     0.5,
     0.15
    ],
-   "hash": "2982a4744e9e"
+   "hash": "cddce7cd0884"
   },
   "deck_top": {
    "step": "step/deck_top.step",
@@ -108,34 +108,34 @@
     0.5,
     0.15
    ],
-   "hash": "30aeef06af2c"
+   "hash": "fb00e4fbedf7"
   },
   "lidar_mount": {
    "step": "step/lidar_mount.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.93,
+    0.93,
+    0.92
    ],
-   "hash": "db911893f07b"
+   "hash": "86ed8cff861c"
   },
   "drag_link": {
    "step": "step/drag_link.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.15,
+    0.16,
+    0.17
    ],
-   "hash": "95f903c2367e"
+   "hash": "4adf90645f01"
   },
   "cargo_tub": {
    "step": "step/cargo_tub.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.93,
+    0.93,
+    0.92
    ],
-   "hash": "a2771ae76d8d"
+   "hash": "4fe900f066b0"
   },
   "cargo_floor": {
    "step": "step/cargo_floor.step",
@@ -144,25 +144,25 @@
     0.5,
     0.15
    ],
-   "hash": "a1901c4a7916"
+   "hash": "1f69494749c6"
   },
   "cargo_lid": {
    "step": "step/cargo_lid.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.93,
+    0.93,
+    0.92
    ],
-   "hash": "f1dbbd50b892"
+   "hash": "fbdeeb81053b"
   },
   "cargo_roof": {
    "step": "step/cargo_roof.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.93,
+    0.93,
+    0.92
    ],
-   "hash": "7a21f5f27387"
+   "hash": "c72c3a286be0"
   },
   "motor_pinion_17T": {
    "step": "step/motor_pinion_17T.step",
@@ -171,7 +171,7 @@
     0.5,
     0.15
    ],
-   "hash": "b00154429da5"
+   "hash": "753148218de2"
   },
   "compound_gear_40T_19T": {
    "step": "step/compound_gear_40T_19T.step",
@@ -180,7 +180,7 @@
     0.5,
     0.15
    ],
-   "hash": "e32862cbc766"
+   "hash": "ae29bcd81d80"
   },
   "axle_gear_31T": {
    "step": "step/axle_gear_31T.step",
@@ -189,25 +189,25 @@
     0.5,
     0.15
    ],
-   "hash": "f8acdcd5177f"
+   "hash": "249e90189b27"
   },
   "housing_body": {
    "step": "step/housing_body.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.15,
+    0.16,
+    0.17
    ],
-   "hash": "434091f567e8"
+   "hash": "d56286b19422"
   },
   "housing_cover": {
    "step": "step/housing_cover.step",
    "color": [
-    0.9,
-    0.5,
-    0.15
+    0.15,
+    0.16,
+    0.17
    ],
-   "hash": "59780f264600"
+   "hash": "a98db836a252"
   },
   "REF_axle_8mm": {
    "step": "step/REF_axle_8mm.step",
@@ -216,7 +216,7 @@
     0.6,
     0.65
    ],
-   "hash": "88aa1e186143"
+   "hash": "86668a2423e0"
   },
   "REF_608_body": {
    "step": "step/REF_608_body.step",
@@ -225,7 +225,7 @@
     0.6,
     0.65
    ],
-   "hash": "d278b6a69afc"
+   "hash": "07ee436c6ee7"
   },
   "REF_608_cover": {
    "step": "step/REF_608_cover.step",
@@ -234,7 +234,7 @@
     0.6,
     0.65
    ],
-   "hash": "f8735573cbfc"
+   "hash": "e9cbfe2a99d2"
   },
   "REF_625_a": {
    "step": "step/REF_625_a.step",
@@ -243,7 +243,7 @@
     0.6,
     0.65
    ],
-   "hash": "b915e53cc6c4"
+   "hash": "830d977b7636"
   },
   "REF_625_b": {
    "step": "step/REF_625_b.step",
@@ -252,7 +252,7 @@
     0.6,
     0.65
    ],
-   "hash": "a26266bdf273"
+   "hash": "20f6c20c224e"
   },
   "REF_M5x45_pin": {
    "step": "step/REF_M5x45_pin.step",
@@ -261,7 +261,7 @@
     0.6,
     0.65
    ],
-   "hash": "b74695de1369"
+   "hash": "b46754ecfc59"
   },
   "REF_NEMA17": {
    "step": "step/REF_NEMA17.step",
@@ -270,43 +270,43 @@
     0.6,
     0.65
    ],
-   "hash": "45a0da1a5bf5"
+   "hash": "5e4a82c7e160"
   },
   "REF_wheel_RL": {
    "step": "step/REF_wheel_RL.step",
    "color": [
-    0.6,
-    0.6,
-    0.65
+    0.11,
+    0.11,
+    0.12
    ],
-   "hash": "425556a76722"
+   "hash": "d8c2f9a3d38c"
   },
   "REF_wheel_RR": {
    "step": "step/REF_wheel_RR.step",
    "color": [
-    0.6,
-    0.6,
-    0.65
+    0.11,
+    0.11,
+    0.12
    ],
-   "hash": "535561dbb6d3"
+   "hash": "634632c43e44"
   },
   "REF_wheel_FL": {
    "step": "step/REF_wheel_FL.step",
    "color": [
-    0.6,
-    0.6,
-    0.65
+    0.11,
+    0.11,
+    0.12
    ],
-   "hash": "c61d5f1559bd"
+   "hash": "e4c2fff497ed"
   },
   "REF_wheel_FR": {
    "step": "step/REF_wheel_FR.step",
    "color": [
-    0.6,
-    0.6,
-    0.65
+    0.11,
+    0.11,
+    0.12
    ],
-   "hash": "5152f144bd75"
+   "hash": "1805d7c425c3"
   },
   "REF_servo_MG996R": {
    "step": "step/REF_servo_MG996R.step",
@@ -315,7 +315,7 @@
     0.6,
     0.65
    ],
-   "hash": "1c990093f7bc"
+   "hash": "498f8259cedd"
   },
   "REF_TB6600": {
    "step": "step/REF_TB6600.step",
@@ -324,7 +324,7 @@
     0.6,
     0.65
    ],
-   "hash": "a7544cc1a6e0"
+   "hash": "7a8437170943"
   },
   "REF_kingpin_M4_L": {
    "step": "step/REF_kingpin_M4_L.step",
@@ -333,7 +333,7 @@
     0.6,
     0.65
    ],
-   "hash": "de0062b2e410"
+   "hash": "ca36ce4b0a11"
   },
   "REF_kingpin_M4_R": {
    "step": "step/REF_kingpin_M4_R.step",
@@ -342,7 +342,7 @@
     0.6,
     0.65
    ],
-   "hash": "5d0cf6a820b4"
+   "hash": "bc349755cbe5"
   },
   "REF_load_cell_5kg": {
    "step": "step/REF_load_cell_5kg.step",
@@ -351,7 +351,7 @@
     0.6,
     0.65
    ],
-   "hash": "c8a3e2e37365"
+   "hash": "3c31b7dbb165"
   },
   "REF_HX711": {
    "step": "step/REF_HX711.step",
@@ -360,7 +360,7 @@
     0.6,
     0.65
    ],
-   "hash": "e53bc4617ba7"
+   "hash": "611448584f46"
   },
   "REF_magnet_tub_1": {
    "step": "step/REF_magnet_tub_1.step",
@@ -369,7 +369,7 @@
     0.6,
     0.65
    ],
-   "hash": "de106ca3303c"
+   "hash": "73c3b322eaea"
   },
   "REF_magnet_lid_1": {
    "step": "step/REF_magnet_lid_1.step",
@@ -378,7 +378,7 @@
     0.6,
     0.65
    ],
-   "hash": "f65b150985c1"
+   "hash": "0970498d7187"
   },
   "REF_magnet_tub_2": {
    "step": "step/REF_magnet_tub_2.step",
@@ -387,7 +387,7 @@
     0.6,
     0.65
    ],
-   "hash": "6e51288b9bb9"
+   "hash": "6d8ae5c800b4"
   },
   "REF_magnet_lid_2": {
    "step": "step/REF_magnet_lid_2.step",
@@ -396,7 +396,7 @@
     0.6,
     0.65
    ],
-   "hash": "9201ed167562"
+   "hash": "dc9f56caec63"
   },
   "REF_jetson_nano": {
    "step": "step/REF_jetson_nano.step",
@@ -405,7 +405,7 @@
     0.35,
     0.15
    ],
-   "hash": "32f22718384e"
+   "hash": "4ef39c16ed72"
   },
   "REF_LD20": {
    "step": "step/REF_LD20.step",
@@ -414,7 +414,79 @@
     0.15,
     0.16
    ],
-   "hash": "f7f0c70925e3"
+   "hash": "c2341156b948"
+  },
+  "shell_lower": {
+   "step": "step/shell_lower.step",
+   "color": [
+    0.14901960784313725,
+    0.1568627450980392,
+    0.16862745098039217
+   ],
+   "hash": "942affea9b03"
+  },
+  "shell_upper": {
+   "step": "step/shell_upper.step",
+   "color": [
+    0.9333333333333333,
+    0.9333333333333333,
+    0.9176470588235294
+   ],
+   "hash": "f3f5b14d1fc7"
+  },
+  "light_diffuser": {
+   "step": "step/light_diffuser.step",
+   "color": [
+    0.9568627450980393,
+    0.9450980392156862,
+    0.9019607843137255
+   ],
+   "hash": "8ccb0c1b58fc"
+  },
+  "flag_pennant": {
+   "step": "step/flag_pennant.step",
+   "color": [
+    1.0,
+    0.41568627450980394,
+    0.07450980392156863
+   ],
+   "hash": "5c1d81284176"
+  },
+  "REF_led_strip": {
+   "step": "step/REF_led_strip.step",
+   "color": [
+    0.8470588235294118,
+    0.8470588235294118,
+    0.8156862745098039
+   ],
+   "hash": "bdc867d6333a"
+  },
+  "REF_flag_mast": {
+   "step": "step/REF_flag_mast.step",
+   "color": [
+    0.10980392156862745,
+    0.10980392156862745,
+    0.10980392156862745
+   ],
+   "hash": "8625002c16d6"
+  },
+  "camera_pod": {
+   "step": "step/camera_pod.step",
+   "color": [
+    0.12156862745098039,
+    0.12549019607843137,
+    0.13725490196078433
+   ],
+   "hash": "0fa96b62fe00"
+  },
+  "REF_imx219_160": {
+   "step": "step/REF_imx219_160.step",
+   "color": [
+    0.11372549019607843,
+    0.35294117647058826,
+    0.1803921568627451
+   ],
+   "hash": "29fa84489571"
   }
  },
  "components": [
@@ -937,6 +1009,96 @@
    "translate_mm": [
     0.0,
     0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "shell_lower",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "shell_upper",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "light_diffuser",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "flag_pennant",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_led_strip",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_flag_mast",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "file": "camera_pod",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    42.0,
+    0.0
+   ]
+  },
+  {
+   "file": "camera_pod",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    -42.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_imx219_160",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    42.0,
+    0.0
+   ]
+  },
+  {
+   "file": "REF_imx219_160",
+   "asm": "Carroceria",
+   "translate_mm": [
+    0.0,
+    -42.0,
     0.0
    ]
   }

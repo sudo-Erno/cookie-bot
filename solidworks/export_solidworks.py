@@ -2,12 +2,13 @@
 
 SolidWorks alone can write .SLDPRT, so this runs in two steps:
 
-  1. Linux (CadQuery):   .venv/bin/python cad/export_solidworks.py step
+  1. Linux: cad run cad/body_exports.py          (build123d body shell -> cad/out/body/*.step)
+            .venv/bin/python cad/export_solidworks.py step   (CadQuery)
      Writes cad/out/solidworks/: step/*.step, manifest.json and a copy of this script.
 
   2. Windows, on that folder, either:
      - VBA macro ArmarCookieBot.bas (reads colocaciones.csv): SLDPRT for every part, the
-       sub-assemblies TrenTrasero, Direccion, Electronica, Carga and CookieBot.SLDASM on top; or
+       sub-assemblies TrenTrasero, Direccion, Electronica, Carga, Carroceria and CookieBot.SLDASM on top; or
      - python export_solidworks.py sw [--dir FOLDER] [--visible]   (pywin32, flat CookieBot.SLDASM)
 
 Every part keeps the robot frame (x forward, y left, z up, origin on the ground under the rear axle),
@@ -28,6 +29,7 @@ SUBASSEMBLIES = {          # sub-assembly: part-name prefixes; everything else s
     "Direccion": ("front_beam", "knuckle_", "tie_rod", "drag_link", "servo_mount", "REF_servo", "REF_kingpin", "REF_wheel_F"),
     "Electronica": ("REF_jetson", "REF_standoff", "REF_LD20", "lidar_mount", "REF_TB6600"),
     "Carga": ("cargo_", "REF_load_cell", "REF_HX711", "REF_magnet"),
+    "Carroceria": ("shell_", "light_diffuser", "REF_led_strip", "flag_", "REF_flag", "camera_pod", "REF_imx219"),
 }
 
 
@@ -40,6 +42,16 @@ def assembly_of(part):
 PRINTED = (0.9, 0.5, 0.15)
 REF = (0.6, 0.6, 0.65)
 DEVICE_COLORS = {"REF_jetson_nano": (0.1, 0.35, 0.15), "REF_LD20": (0.15, 0.15, 0.16)}
+WHITE, BLACK, TYRE = (0.93, 0.93, 0.92), (0.15, 0.16, 0.17), (0.11, 0.11, 0.12)
+EXTERIOR = {n: WHITE for n in ("cargo_tub", "cargo_lid", "cargo_roof", "lidar_mount")}                # white PETG
+EXTERIOR.update({n: BLACK for n in ("base_plate", "front_beam", "knuckle_L", "knuckle_R", "tie_rod", "drag_link",
+                                    "servo_mount", "housing_body", "housing_cover")})                 # black PETG: seen under the skirt
+EXTERIOR.update({n: TYRE for n in ("REF_wheel_FL", "REF_wheel_FR", "REF_wheel_RL", "REF_wheel_RR")})
+BODY_DIR = os.path.join(HERE, "out", "body")    # written by: cad run body_exports.py
+
+
+def srgb(hexcol):
+    return tuple(int(hexcol[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 
 # ================================================================ step 1: Linux, CadQuery
@@ -77,9 +89,12 @@ def export_steps(out_dir):
     files, comps = {}, []
 
     def add_file(name, shape, color):
+        color = EXTERIOR.get(name, color)
         path = os.path.join(step_dir, f"{name}.step")
         cq.exporters.export(shape, path)
-        files[name] = {"step": f"step/{name}.step", "color": list(color), "hash": normalize_step(path, name)}
+        h = normalize_step(path, name)
+        h = hashlib.sha1(f"{h}{color}".encode()).hexdigest()[:12]      # a colour change also makes the macro offer a reimport
+        files[name] = {"step": f"step/{name}.step", "color": list(color), "hash": h}
 
     def add_comp(file, xyz=(0.0, 0.0, 0.0)):
         comps.append({"file": file, "asm": assembly_of(file), "translate_mm": list(xyz)})
@@ -109,6 +124,14 @@ def export_steps(out_dir):
     for n, d in dev.items():                         # fused to one solid, so SolidWorks opens a part, not an assembly
         add_file(n, el.fused(d), DEVICE_COLORS[n])
         add_comp(n)
+    import body_dims
+    for n, col in body_dims.BODY_PARTS.items():      # build123d body shell, exported by body_exports.py
+        src = os.path.join(BODY_DIR, f"{n}.step")
+        if not os.path.exists(src):
+            sys.exit(f"missing {src}: run `cad run body_exports.py` first")
+        add_file(n, cq.importers.importStep(src), srgb(col))
+        for xyz in body_dims.BODY_PLACEMENTS.get(n, [(0.0, 0.0, 0.0)]):      # camera pods: one file, two places
+            add_comp(n, xyz)
 
     manifest = {"assembly": ASM_NAME, "units": "mm", "files": files, "components": comps}
     with open(os.path.join(out_dir, "manifest.json"), "w") as f:

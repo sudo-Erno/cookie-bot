@@ -4,12 +4,14 @@ Attribute VB_Name = "ArmarCookieBot"
 ' Lee colocaciones.csv (lo genera: .venv/bin/python cad/export_solidworks.py step) y:
 '   1. convierte cada step\<pieza>.step en sldprt\<pieza>.SLDPRT, con su color.
 '      Si el SLDPRT ya existe se conserva, salvo que el STEP haya cambiado: la macro
-'      anota en sldprt\importados.csv el hash del STEP con que importo cada pieza, y si
-'      el CAD cambio pregunta si reimportar. El SLDPRT viejo se mueve a sldprt\anterior\.
-'   2. arma TrenTrasero, Direccion, Electronica y Carga, y con ellos CookieBot.SLDASM.
+'      anota en sldprt\importados.csv el hash (STEP + color) con que importo cada pieza, y si
+'      el CAD o el color cambiaron pregunta si reimportar. El SLDPRT viejo se mueve a sldprt\anterior\.
+'   2. arma TrenTrasero, Direccion, Electronica, Carga y Carroceria, y con ellos CookieBot.SLDASM.
 '      Todo esta en el sistema del robot (x adelante, z arriba, origen en el piso
 '      bajo el eje trasero); cada componente queda fijo en su lugar. Las columnas y
 '      los separadores M2.5 son una sola pieza insertada 4 veces.
+'      Carroceria (carcasas, barra de luz, mastil y banderin) sale de cad/body.py
+'      (build123d): antes de exportar correr  cad run cad/body_exports.py
 '
 ' Uso: en la PC con SolidWorks, abrir la carpeta solidworks del repo cookie-bot
 '   (o una copia de cad\out\solidworks).
@@ -17,7 +19,7 @@ Attribute VB_Name = "ArmarCookieBot"
 '   en el editor VBA: Archivo > Importar archivo > ArmarCookieBot.bas,
 '   borrar el modulo vacio que crea SolidWorks y ejecutar main.
 '
-' Volver a ejecutarla reemplaza los cuatro SLDASM y conserva los SLDPRT.
+' Volver a ejecutarla reemplaza los cinco SLDASM y conserva los SLDPRT.
 Option Explicit
 
 Dim swApp As SldWorks.SldWorks
