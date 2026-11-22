@@ -292,8 +292,13 @@ Function ImportPart(r As Variant) As String
         swApp.CloseDoc doc.GetTitle
         Exit Function
     End If
-    ' color: r, g, b, ambiente, difuso, especular, brillo, transparencia, emision
-    PaintPart doc, r
+    Dim paint As String
+    paint = PaintPart(doc, r)
+    If paint <> "" Then
+        ImportPart = "color: " & paint
+        swApp.CloseDoc doc.GetTitle
+        Exit Function
+    End If
     If Not doc.Extension.SaveAs(target, swSaveAsCurrentVersion, swSaveAsOptions_Silent, Nothing, errs, warns) Then
         ' segundo intento con la llamada vieja, que devuelve su propio codigo
         Dim code As Long
@@ -309,24 +314,53 @@ Function ImportPart(r As Variant) As String
     swApp.CloseDoc doc.GetPathName
 End Function
 
-Sub PaintPart(doc As SldWorks.ModelDoc2, r As Variant)
-    ' color: r, g, b, ambiente, difuso, especular, brillo, transparencia, emision
-    ' Se quita primero la apariencia que el import deja en cada cuerpo, que tapa el color de la pieza,
-    ' y se pone el color en todas las configuraciones (la propiedad vieja MaterialPropertyValues sola no alcanza)
-    Dim vals As Variant, part As SldWorks.PartDoc, bodies As Variant, i As Long
+Function PaintPart(doc As SldWorks.ModelDoc2, r As Variant) As String
+    ' Pone el color de colocaciones.csv como apariencia de la pieza, opaca, y devuelve "" o lo que fallo.
+    ' Lo que se ve y lo que lista Apariencias es la apariencia (RenderMaterial), no el color viejo de
+    ' MaterialPropertyValues: el import deja "defaultplastic" y los cuerpos pueden traer la suya.
+    Dim ext As SldWorks.ModelDocExtension, part As SldWorks.PartDoc, bodies As Variant, mats As Variant
+    Dim rm As SldWorks.RenderMaterial, i As Long, id1 As Long, id2 As Long, vals As Variant, msg As String
     vals = Array(Val(r(16)), Val(r(17)), Val(r(18)), 1#, 1#, 0.3, 0.3, 0#, 0#)
+    Set ext = doc.Extension
     Set part = doc
-    bodies = part.GetBodies2(swAllBodies, False)
+
     On Error Resume Next
+    mats = ext.GetRenderMaterials2(swAllDisplayState, Empty)
+    If Not IsEmpty(mats) Then
+        For i = 0 To UBound(mats)
+            ext.RemoveDisplayStateSpecificRenderMaterial mats(i), swAllDisplayState, Empty
+        Next
+    End If
+    bodies = part.GetBodies2(swAllBodies, False)
     If Not IsEmpty(bodies) Then
         For i = 0 To UBound(bodies)
             bodies(i).RemoveMaterialProperty2 swAllConfiguration, Empty
         Next
     End If
-    On Error GoTo 0
-    doc.Extension.SetMaterialPropertyValues vals, swAllConfiguration, Empty
+    Err.Clear
+
+    ' color de la pieza (lo que leen las API viejas)
+    ext.SetMaterialPropertyValues vals, swAllConfiguration, Empty
     doc.MaterialPropertyValues = vals
-End Sub
+    If Err.Number <> 0 Then msg = msg & " color: " & Err.Description: Err.Clear
+
+    ' apariencia: color liso, sin transparencia, en todos los estados de visualizacion
+    Set rm = ext.CreateRenderMaterial(swApp.GetExecutablePath & "\data\graphics\materials\color.p2m")
+    If rm Is Nothing Then
+        msg = msg & " no se pudo crear la apariencia (" & swApp.GetExecutablePath & "\data\graphics\materials\color.p2m)"
+    Else
+        rm.PrimaryColor = RGB(CLng(vals(0) * 255), CLng(vals(1) * 255), CLng(vals(2) * 255))
+        rm.Transparency = 0#
+        Err.Clear
+        If Not ext.AddDisplayStateSpecificRenderMaterial(rm, swAllDisplayState, Empty, id1, id2) Then
+            msg = msg & " no se pudo aplicar la apariencia"
+        End If
+        If Err.Number <> 0 Then msg = msg & " apariencia: " & Err.Description: Err.Clear
+    End If
+    On Error GoTo 0
+    doc.GraphicsRedraw2
+    PaintPart = Trim(msg)
+End Function
 
 Sub RecolorearPiezas()
     ' Vuelve a poner a cada sldprt\<pieza>.SLDPRT el color de colocaciones.csv, sin reimportar.
@@ -335,7 +369,7 @@ Sub RecolorearPiezas()
     baseDir = swApp.GetCurrentMacroPathFolder & "\"
     partDir = baseDir & "sldprt\"
     Dim rows As Collection, r As Variant, seen As Object, doc As SldWorks.ModelDoc2
-    Dim errs As Long, warns As Long, n As Long, failed As String, before As String, v As Variant
+    Dim errs As Long, warns As Long, n As Long, failed As String, before As String, v As Variant, why As String
     Set rows = ReadRows(baseDir & "colocaciones.csv")
     Set seen = CreateObject("Scripting.Dictionary")
     swApp.CloseAllDocuments True
@@ -351,8 +385,14 @@ Sub RecolorearPiezas()
                     If Not IsEmpty(v) Then before = r(2) & " tenia " & Format(v(0), "0.00") & ", " & Format(v(1), "0.00") & ", " & _
                                                    Format(v(2), "0.00") & ", transparencia " & Format(v(7), "0.00")
                 End If
-                PaintPart doc, r
-                If doc.Save3(swSaveAsOptions_Silent, errs, warns) Then n = n + 1 Else failed = failed & vbCrLf & "  " & r(2) & " (no guarda, error " & errs & ")"
+                why = PaintPart(doc, r)
+                If why <> "" Then
+                    failed = failed & vbCrLf & "  " & r(2) & " (" & why & ")"
+                ElseIf doc.Save3(swSaveAsOptions_Silent, errs, warns) Then
+                    n = n + 1
+                Else
+                    failed = failed & vbCrLf & "  " & r(2) & " (no guarda, error " & errs & ")"
+                End If
                 swApp.CloseDoc doc.GetPathName
             End If
         End If
