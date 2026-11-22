@@ -20,6 +20,7 @@ Attribute VB_Name = "ArmarCookieBot"
 '   borrar el modulo vacio que crea SolidWorks y ejecutar main.
 '
 ' Volver a ejecutarla reemplaza los cinco SLDASM y conserva los SLDPRT.
+' RecolorearPiezas: vuelve a poner el color del CSV a los SLDPRT ya importados (si se ven de otro color).
 Option Explicit
 
 Dim swApp As SldWorks.SldWorks
@@ -292,7 +293,7 @@ Function ImportPart(r As Variant) As String
         Exit Function
     End If
     ' color: r, g, b, ambiente, difuso, especular, brillo, transparencia, emision
-    doc.MaterialPropertyValues = Array(Val(r(16)), Val(r(17)), Val(r(18)), 1#, 1#, 0.3, 0.3, 0#, 0#)
+    PaintPart doc, r
     If Not doc.Extension.SaveAs(target, swSaveAsCurrentVersion, swSaveAsOptions_Silent, Nothing, errs, warns) Then
         ' segundo intento con la llamada vieja, que devuelve su propio codigo
         Dim code As Long
@@ -307,6 +308,58 @@ Function ImportPart(r As Variant) As String
     End If
     swApp.CloseDoc doc.GetPathName
 End Function
+
+Sub PaintPart(doc As SldWorks.ModelDoc2, r As Variant)
+    ' color: r, g, b, ambiente, difuso, especular, brillo, transparencia, emision
+    ' Se quita primero la apariencia que el import deja en cada cuerpo, que tapa el color de la pieza,
+    ' y se pone el color en todas las configuraciones (la propiedad vieja MaterialPropertyValues sola no alcanza)
+    Dim vals As Variant, part As SldWorks.PartDoc, bodies As Variant, i As Long
+    vals = Array(Val(r(16)), Val(r(17)), Val(r(18)), 1#, 1#, 0.3, 0.3, 0#, 0#)
+    Set part = doc
+    bodies = part.GetBodies2(swAllBodies, False)
+    On Error Resume Next
+    If Not IsEmpty(bodies) Then
+        For i = 0 To UBound(bodies)
+            bodies(i).RemoveMaterialProperty2 swAllConfiguration, Empty
+        Next
+    End If
+    On Error GoTo 0
+    doc.Extension.SetMaterialPropertyValues vals, swAllConfiguration, Empty
+    doc.MaterialPropertyValues = vals
+End Sub
+
+Sub RecolorearPiezas()
+    ' Vuelve a poner a cada sldprt\<pieza>.SLDPRT el color de colocaciones.csv, sin reimportar.
+    ' Despues correr main para rearmar los ensamblajes.
+    Set swApp = Application.SldWorks
+    baseDir = swApp.GetCurrentMacroPathFolder & "\"
+    partDir = baseDir & "sldprt\"
+    Dim rows As Collection, r As Variant, seen As Object, doc As SldWorks.ModelDoc2
+    Dim errs As Long, warns As Long, n As Long, failed As String, before As String, v As Variant
+    Set rows = ReadRows(baseDir & "colocaciones.csv")
+    Set seen = CreateObject("Scripting.Dictionary")
+    swApp.CloseAllDocuments True
+    For Each r In rows
+        If r(3) = "pieza" And Not seen.Exists(r(2)) Then
+            seen.Add r(2), True
+            Set doc = swApp.OpenDoc6(partDir & r(2) & ".SLDPRT", swDocPART, swOpenDocOptions_Silent, "", errs, warns)
+            If doc Is Nothing Then
+                failed = failed & vbCrLf & "  " & r(2) & " (no abre, error " & errs & ")"
+            Else
+                If before = "" Then
+                    v = doc.MaterialPropertyValues
+                    If Not IsEmpty(v) Then before = r(2) & " tenia " & Format(v(0), "0.00") & ", " & Format(v(1), "0.00") & ", " & _
+                                                   Format(v(2), "0.00") & ", transparencia " & Format(v(7), "0.00")
+                End If
+                PaintPart doc, r
+                If doc.Save3(swSaveAsOptions_Silent, errs, warns) Then n = n + 1 Else failed = failed & vbCrLf & "  " & r(2) & " (no guarda, error " & errs & ")"
+                swApp.CloseDoc doc.GetPathName
+            End If
+        End If
+    Next
+    MsgBox "Piezas recoloreadas: " & n & vbCrLf & before & IIf(failed = "", "", vbCrLf & "Fallaron:" & failed) & vbCrLf & vbCrLf & _
+           "Ahora correr main para rearmar los ensamblajes."
+End Sub
 
 Function BodyCount(doc As SldWorks.ModelDoc2) As Long
     Dim part As SldWorks.PartDoc, bodies As Variant
