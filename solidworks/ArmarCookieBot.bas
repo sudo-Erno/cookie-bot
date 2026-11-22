@@ -45,6 +45,17 @@ Sub main()
         If Not seen.Exists("asm:" & r(0)) Then seen.Add "asm:" & r(0), True: asmNames.Add r(0)
     Next
 
+    ' muestra que carpeta y que CSV se van a usar: una macro guardada en otra carpeta arma lo de esa carpeta
+    Dim lista As String
+    For Each a In asmNames
+        lista = lista & " " & a
+    Next
+    If MsgBox("Carpeta: " & baseDir & vbCrLf & _
+              "colocaciones.csv: " & rows.Count & " componentes" & vbCrLf & _
+              "Ensamblajes:" & lista & vbCrLf & vbCrLf & _
+              "Si no aparece Carroceria, esta carpeta tiene la version vieja. Seguir?", _
+              vbOKCancel + vbInformation) <> vbOK Then Exit Sub
+
     Dim busy As String
     busy = OpenConflicts(rows)
     If busy <> "" Then
