@@ -2,7 +2,7 @@
 
 Piezas y ensamblajes nativos de SolidWorks del CookieBot: `CookieBot.SLDASM` con los subensamblajes TrenTrasero, Direccion, Electronica, Carga y Carroceria.
 
-La Carroceria (v2, estilo Starship: carcasa inferior negra, superior blanca, barra de luz, mástil con banderín) sale de `cad/body.py` (build123d, plugin text-to-cad); el resto, de CadQuery. Armado físico: [`../docs/CORRECTIVO_INSTRUCTIVO_ARMADO.md`](../docs/CORRECTIVO_INSTRUCTIVO_ARMADO.md).
+La Carroceria (v2, estilo Starship: carcasa inferior negra, superior blanca, barra de luz, mástil con banderín) sale de `cad/body.py` (build123d, plugin text-to-cad); el resto, de CadQuery. Armado físico: [`../docs/ARMADO.md`](../docs/ARMADO.md).
 
 Todo se genera a partir del CAD paramétrico (CadQuery). **No modelar las piezas a mano acá:** los cambios de diseño se hacen en el CAD y se vuelven a exportar.
 

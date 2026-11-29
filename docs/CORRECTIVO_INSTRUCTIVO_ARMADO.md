@@ -1,3 +1,5 @@
+> **Reemplazado.** La guía completa y actualizada está en [`ARMADO.md`](ARMADO.md), con [`IMPRESION_3D.md`](IMPRESION_3D.md) y [`COMPONENTES.md`](COMPONENTES.md). Este correctivo queda como registro de los cambios de la v2.
+
 # CookieBot v2 — Correctivo del instructivo de armado (carrocería estilo Starship)
 
 **Fecha:** 2026-11-21. **Corrige a:** `~/CookieBot/docs/MANUAL.md` (secciones 1, 2, 3, 5, 7, 8, 10 y 12). Lo que no se nombra acá sigue igual que en el manual.
